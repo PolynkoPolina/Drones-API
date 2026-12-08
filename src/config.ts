@@ -22,7 +22,7 @@ export const CONFIG = {
 	nodeEnv: required("NODE_ENV"),
 	host: required("HOST"),
 	port: positiveInt("PORT", 3001),
-	corsAllowedUrl: required("CORS_ALLOWED_URL"),
+	corsOrigin: required("CORS_ALLOWED_URL"),
 	jwt: {
 		secretAccess: required("JWT_SECRET_ACCESS"),
 		secretRefresh: required("JWT_SECRET_REFRESH"),
