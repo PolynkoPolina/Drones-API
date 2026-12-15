@@ -1,0 +1,99 @@
+[
+  {
+    "id": "table.PendingRegistration",
+    "label": "Create table \"PendingRegistration\"",
+    "summary": "Creates table \"PendingRegistration\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "PendingRegistration"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PendingRegistration\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PendingRegistration\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PendingRegistration\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"PendingRegistration\"",
+        "sql": "CREATE TABLE \"public\".\"PendingRegistration\" (\n  \"email\" text NOT NULL,\n  \"expiresAt\" timestamptz NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"passwordHash\" text NOT NULL,\n  \"verificationJti\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PendingRegistration\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"PendingRegistration\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PendingRegistration\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.PendingRegistration.PendingRegistration_id_key",
+    "label": "Add unique constraint on \"PendingRegistration\" (id)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "PendingRegistration_id_key",
+        "table": "PendingRegistration"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"PendingRegistration_id_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "PendingRegistration_id_key",
+          "public",
+          "\"public\".\"PendingRegistration\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"PendingRegistration_id_key\" on \"PendingRegistration\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"PendingRegistration_id_key\"",
+        "sql": "ALTER TABLE \"public\".\"PendingRegistration\" ADD CONSTRAINT \"PendingRegistration_id_key\" UNIQUE (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"PendingRegistration_id_key\" exists on (id)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "PendingRegistration_id_key",
+          "public",
+          "\"public\".\"PendingRegistration\"",
+          "u",
+          "[\"id\"]"
+        ]
+      }
+    ]
+  }
+]

@@ -24,11 +24,14 @@ export const CONFIG = {
 	port: positiveInt("PORT", 3001),
 	corsOrigin: required("CORS_ALLOWED_URL"),
 	jwt: {
-		secretAccess: required("JWT_SECRET_ACCESS"),
-		secretRefresh: required("JWT_SECRET_REFRESH"),
+		accessSecret: required("JWT_SECRET_ACCESS"),
+		refreshSecret: required("JWT_SECRET_REFRESH"),
 		accessTime: positiveInt("TOKEN_ACCESS_TIME", 15 * 60 * 1000),
 		refreshTime: positiveInt("TOKEN_REFRESH_TIME", 7 * 24 * 60 * 60 * 1000),
+		verificationTime: positiveInt("VERIFICATION_TOKEN_TIME", 30 * 60 * 1000),
 	},
+	emailAppUser: required("EMAIL_USER"),
+	emailAppPassword: required("EMAIL_APP_PASSWORD"),
 } as const;
 
 export type Config = typeof CONFIG;
