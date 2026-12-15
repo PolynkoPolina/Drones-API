@@ -37,6 +37,12 @@ export class UnauthorizedError extends AppError {
 	}
 }
 
+export class InvalidToken extends AppError {
+	constructor(errorType: string ) {
+		super(`Invalid ${errorType} token`, 401);
+	}
+}
+
 export class ValidationError extends AppError {
 	readonly errors: ValidationIssue[];
 

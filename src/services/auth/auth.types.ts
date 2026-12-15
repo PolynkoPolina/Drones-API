@@ -1,6 +1,16 @@
-export interface AuthTokens {
-	accessToken: string;
-	refreshToken: string;
+import type { PendingRepository } from "../../domain/pending/repository.js";
+import type { RefreshSessionRepository } from "../../domain/refresh-session/repository.js";
+import type { PublicUser } from "../../domain/user/entity.js";
+import type { UserRepository } from "../../domain/user/repository.js";
+
+export interface AuthInput {
+	email: string;
+	password: string;
+}
+
+export interface PasswordHasher {
+	hash(password: string): Promise<string>;
+	verify(hash: string, password: string): Promise<boolean>;
 }
 
 export interface TokenService {
@@ -11,7 +21,30 @@ export interface TokenService {
 	hash(token: string): string;
 }
 
-export interface PasswordHasher {
-	hash(password: string): Promise<string>;
-	verify(hash: string, password: string): Promise<boolean>;
+export interface AuthServiceDeps {
+	users: UserRepository;
+	sessions: RefreshSessionRepository;
+	passwords: PasswordHasher;
+	tokens: TokenService;
+	refreshTime: number;
+	pending: PendingRepository,
+	mailHtml: string
 }
+
+export interface AuthTokens {
+	accessToken: string;
+	refreshToken: string;
+}
+
+interface AuthLogin{
+	user: PublicUser
+	tokens: AuthTokens
+}
+
+export interface AuthService {
+		register(input: AuthInput): Promise<void>;
+		login(input: AuthInput): Promise<AuthLogin>;
+		refresh(refreshToken: string): Promise<AuthTokens>;
+		me(userId: number): Promise<PublicUser>;
+		logout(refreshToken?: string): Promise<void>;
+	}

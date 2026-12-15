@@ -1,7 +1,55 @@
 // use prisma-8
-
 model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  createdAt DateTime           @default(now()) @onCreate(now())
+  id             Int               @id @default(autoincrement())
+  email          String            @unique
+  passwordHash   String
+  profile        Profile?
+  refreshSession RefreshSession?
+  createdAt      TimestampJsDate() @default(now())
+}
+
+model Profile {
+  id         Int          @id @default(autoincrement()) @unique
+  name       Varchar(50)
+  lastname   Varchar(50)
+  patronomic Varchar(25)?
+  phone      Varchar(20)?
+  userId     Int          @unique
+  user       User         @relation(fields: [userId], references: [id])
+}
+
+model RefreshSession {
+  id        Int               @id @default(autoincrement()) @unique
+  userId    Int               @unique
+  tokenHash String
+  user      User              @relation(fields: [userId], references: [id])
+  expiresAt TimestampJsDate()
+  createdAt TimestampJsDate() @default(now())
+}
+
+model Product {
+  id            Int                 @id @default(autoincrement()) @unique
+  description   String
+  title         String
+  price         Int
+  discount      Int?
+  image         String?
+  updatedAt     TimestamptzJsDate()
+  createdAt     TimestamptzJsDate() @default(now())
+  productInCart ProductInCart?
+}
+
+model ProductInCart {
+  id        Int     @id @default(autoincrement()) @unique
+  productId Int     @unique
+  product   Product @relation(fields: [productId], references: [id])
+  count     Int
+}
+
+model PendingRegistration {
+  id              Int                 @id @default(autoincrement()) @unique
+  email           String
+  passwordHash    String
+  verificationJti String
+  expiresAt       TimestamptzJsDate()
 }
