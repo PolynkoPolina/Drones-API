@@ -21,8 +21,8 @@ export interface AuthHandlers {
 export function createAuthHandlers(service: AuthService): AuthHandlers {
 	return {
 		async register(req, res) {
-			const user = await service.register(req.body);
-			res.status(201).json(user);
+			await service.register(req.body);
+			res.status(201);
 		},
 		async login(req, res) {
 			const result = await service.login(req.body);
