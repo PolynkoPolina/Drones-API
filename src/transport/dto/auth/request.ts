@@ -13,3 +13,8 @@ export const loginSchema = z.object({
 	password: z.string().min(1).max(128),
 });
 export type LoginRequest = z.infer<typeof loginSchema>;
+
+export const verifyEmailSchema = z.object({
+	token: z.string().min(1)
+})
+export type verifyEmailRequest = z.infer<typeof verifyEmailSchema>

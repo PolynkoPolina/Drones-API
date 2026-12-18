@@ -43,6 +43,12 @@ export class InvalidToken extends AppError {
 	}
 }
 
+export class TokenExpiredError extends AppError {
+	constructor(errorType: string) {
+		super(`${errorType} token is already expired.`, 408);
+	}
+}
+
 export class ValidationError extends AppError {
 	readonly errors: ValidationIssue[];
 

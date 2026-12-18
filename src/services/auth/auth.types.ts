@@ -1,7 +1,7 @@
-import type { PendingRepository } from "../../domain/pending/repository.js";
 import type { RefreshSessionRepository } from "../../domain/refresh-session/repository.js";
 import type { PublicUser } from "../../domain/user/entity.js";
 import type { UserRepository } from "../../domain/user/repository.js";
+import type { EmailVerifyService } from "../email-verify/emailVerify.types.js";
 
 export interface AuthInput {
 	email: string;
@@ -22,14 +22,13 @@ export interface TokenService {
 }
 
 export interface AuthServiceDeps {
-	users: UserRepository;
-	sessions: RefreshSessionRepository;
-	passwords: PasswordHasher;
-	tokens: TokenService;
-	refreshTime: number;
-	pending: PendingRepository,
-	mailHtml: string
-}
+		users: UserRepository;
+		sessions: RefreshSessionRepository;
+		passwords: PasswordHasher;
+		tokens: TokenService;
+		refreshTime: number;
+		emailVerify: EmailVerifyService;
+	}
 
 export interface AuthTokens {
 	accessToken: string;

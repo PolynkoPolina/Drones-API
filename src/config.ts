@@ -26,9 +26,13 @@ export const CONFIG = {
 	jwt: {
 		accessSecret: required("JWT_SECRET_ACCESS"),
 		refreshSecret: required("JWT_SECRET_REFRESH"),
+		verificationSecret: required("JWT_SECRET_EMAIL_VERIFICATION"),
 		accessTime: positiveInt("TOKEN_ACCESS_TIME", 15 * 60 * 1000),
 		refreshTime: positiveInt("TOKEN_REFRESH_TIME", 7 * 24 * 60 * 60 * 1000),
-		verificationTime: positiveInt("VERIFICATION_TOKEN_TIME", 30 * 60 * 1000),
+		verificationTime: positiveInt(
+			"TOKEN_EMAIL_VERIFICATION_TIME",
+			30 * 60 * 1000,
+		),
 	},
 	emailAppUser: required("EMAIL_USER"),
 	emailAppPassword: required("EMAIL_APP_PASSWORD"),

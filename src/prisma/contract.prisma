@@ -48,7 +48,7 @@ model ProductInCart {
 
 model PendingRegistration {
   id              Int                 @id @default(autoincrement()) @unique
-  email           String
+  email           String              @unique
   passwordHash    String
   verificationJti String
   expiresAt       TimestamptzJsDate()
