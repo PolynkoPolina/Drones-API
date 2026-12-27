@@ -1,0 +1,11 @@
+// use prisma-8
+
+model Profile {
+  id         Int          @id @default(autoincrement()) @unique
+  name       Varchar(50)
+  lastname   Varchar(50)
+  patronomic Varchar(25)?
+  phone      Varchar(20)?
+  userId     Int          @unique
+  user       User         @relation(fields: [userId], references: [id])
+}

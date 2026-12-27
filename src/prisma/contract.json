@@ -56,6 +56,13 @@
                   "kind": "scalar"
                 }
               },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "passwordHash": {
                 "nullable": false,
                 "type": {
@@ -82,6 +89,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "name": {
+                  "column": "name"
                 },
                 "passwordHash": {
                   "column": "passwordHash"
@@ -461,6 +471,13 @@
                   "kind": "scalar"
                 }
               },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "passwordHash": {
                 "nullable": false,
                 "type": {
@@ -514,6 +531,9 @@
                 "id": {
                   "column": "id"
                 },
+                "name": {
+                  "column": "name"
+                },
                 "passwordHash": {
                   "column": "passwordHash"
                 }
@@ -552,6 +572,11 @@
                   },
                   "nullable": false
                 },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "passwordHash": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -571,6 +596,11 @@
                 ]
               },
               "uniques": [
+                {
+                  "columns": [
+                    "email"
+                  ]
+                },
                 {
                   "columns": [
                     "id"
@@ -902,6 +932,11 @@
                   },
                   "nullable": false
                 },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "passwordHash": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -929,7 +964,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "37a5d76362e8facd3afb04d0cb55d9c8c67d90ca8825eb6f0983837aff08d93f"
+    "storageHash": "b32a3f53b585b3b15fa6f82fac7afb8205afc27df00f606b83c84e7bc9ef67de"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

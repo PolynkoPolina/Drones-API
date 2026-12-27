@@ -1,15 +1,14 @@
-import "dotenv/config";
-import postgres from "@prisma/orm-postgres/runtime";
+import postgres, { type PostgresClient } from "@prisma/orm-postgres/runtime";
 import { contractFromJson } from "@prisma/orm-postgres/static";
-import type { Contract } from "./contract.js";
+import type { Contract } from "./contract.d.ts";
 import contractJson from "./contract.json" with { type: "json" };
 
-export const contract = contractFromJson<Contract>(contractJson);
+export type Database = PostgresClient<Contract>;
+const contract = contractFromJson<Contract>(contractJson);
 
-export function createDb(databaseUrl: string){
-	const db = postgres({
+export function createDb(url: string): Database {
+	return postgres({
 		contract,
-		url: databaseUrl,
+		url,
 	});
-	return db
-}
+};

@@ -1,9 +1,11 @@
+
 import type { UserPending } from "./entity";
 
 export interface NewUserPending {
 	email: string;
 	passwordHash: string;
 	verificationJti: string;
+	name: string;
 	expiresAt: Date;
 }
 

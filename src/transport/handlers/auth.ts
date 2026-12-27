@@ -11,18 +11,23 @@ import type { AuthUserResponse } from "../dto/auth/response.js";
 import type { MessageResponse, NoParams } from "../dto/common.js";
 
 export interface AuthHandlers {
-	register: RequestHandler<NoParams, AuthUserResponse, RegisterRequest>;
-	login: RequestHandler<NoParams, { user: AuthUserResponse }, LoginRequest>;
-	refresh: RequestHandler<NoParams, MessageResponse>;
-	me: RequestHandler<NoParams, AuthUserResponse>;
-	logout: RequestHandler<NoParams, MessageResponse>;
-}
+		register: RequestHandler<
+			NoParams,
+			MessageResponse | AuthUserResponse,
+			RegisterRequest
+		>;
+		login: RequestHandler<NoParams, { user: AuthUserResponse }, LoginRequest>;
+		refresh: RequestHandler<NoParams, MessageResponse>;
+		me: RequestHandler<NoParams, AuthUserResponse>;
+		logout: RequestHandler<NoParams, MessageResponse>;
+	}
 
 export function createAuthHandlers(service: AuthService): AuthHandlers {
 	return {
 		async register(req, res) {
-			await service.register(req.body);
-			res.status(201);
+			const result = await service.register(req.body);
+			setAuthCookies(res, result);
+			res.status(201).json({ message: 'Successfully registered' });
 		},
 		async login(req, res) {
 			const result = await service.login(req.body);

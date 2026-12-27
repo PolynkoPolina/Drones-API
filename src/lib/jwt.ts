@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
+import { Response } from "express";
 import type { TokenService } from "../services/auth/auth.types.js";
 
 type TokenKind = "access" | "refresh";
@@ -84,3 +85,4 @@ export function createTokenService(options: TokenServiceOptions): TokenService {
 		hash: (token) => createHash("sha256").update(token).digest("hex"),
 	};
 }
+

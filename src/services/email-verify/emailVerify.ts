@@ -3,6 +3,7 @@ import type { PendingRepository } from "../../domain/pending/repository";
 import type { UserRepository } from "../../domain/user/repository";
 import type { EmailVerificationTokenService } from "../../lib/jti";
 import {
+	ConflictError,
 	InvalidToken,
 	NotFoundError,
 	TokenExpiredError,
@@ -23,16 +24,17 @@ export function createEmailVerifyService(
 				email: data.pending.email,
 				passwordHash: data.pending.passwordHash,
 				expiresAt: new Date(Date.now() + config.jwt.verificationTime),
+				name: data.pending.name,
 				verificationJti: "",
 			});
 
 			const { token, jti } = tokenService.sign(pending.id);
 			await pendingRepository.update(pending.id, {
 				verificationJti: jti,
-				expiresAt: new Date(),
+				expiresAt: new Date(Date.now() + config.jwt.verificationTime),
 			});
 
-			const verificationUrl = `${config.corsOrigin}/verify-email?token=${encodeURIComponent(token)}`;
+			const verificationUrl = `${config.corsOrigin}/auth/verify-email?token=${encodeURIComponent(token)}`;
 
 			await mailer.sendMail(
 				data.pending.email,
@@ -53,14 +55,19 @@ export function createEmailVerifyService(
 				throw new TokenExpiredError("Verification");
 			if (pending.verificationJti !== payload.jti)
 				throw new InvalidToken("verification");
-
-			const user = await userRepository.create({
+			
+			const existingUser = await userRepository.getByEmail(pending.email);
+			if (existingUser) {
+				await pendingRepository.delete(pending.id);
+				throw new ConflictError("User");
+			}
+			const user = await userRepository.createFromPending({
 				email: pending.email,
 				passwordHash: pending.passwordHash,
+				name: pending.name,
+				pendingId: pending.id,
 			});
-
-			await pendingRepository.delete(pending.id);
-			return { id: user.id, email: user.email };
+			return user;
 		},
 		async resendVerification(email) {
 			const normalizedEmail = email.trim().toLowerCase();
@@ -73,7 +80,7 @@ export function createEmailVerifyService(
 				expiresAt: new Date(Date.now() + config.jwt.verificationTime),
 			});
 
-			const verificationUrl = `${config.corsOrigin}/verify-email?token=${encodeURIComponent(token)}`;
+			const verificationUrl = `${config.corsOrigin}/auth/verify-email?token=${encodeURIComponent(token)}`;
 			await mailer.sendMail(
 				pending.email,
 				"Confirm email",

@@ -5,6 +5,7 @@ const email = z.string().trim().toLowerCase().pipe(z.email().max(254));
 export const registerSchema = z.object({
 	email: email,
 	password: z.string().min(8).max(128),
+	name: z.string().min(2).max(128),
 });
 export type RegisterRequest = z.infer<typeof registerSchema>;
 

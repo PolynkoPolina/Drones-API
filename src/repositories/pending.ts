@@ -7,12 +7,14 @@ export function createUserPendingRepository(
 ): PendingRepository {
 	return {
 		async create(data) {
-			return await db.orm.public.PendingRegistration.create({
+			const result = await db.orm.public.PendingRegistration.create({
 				email: data.email,
 				passwordHash: data.passwordHash,
 				verificationJti: data.verificationJti,
+				name: data.name,
 				expiresAt: data.expiresAt,
 			});
+			return result
 		},
 		async update(id, data) {
 			await db.orm.public.PendingRegistration.where({ id: id }).update({
@@ -29,5 +31,6 @@ export function createUserPendingRepository(
 		async findByEmail(email) {
 			return await db.orm.public.PendingRegistration.where({ email: email }).first();
 		},
+		
 	};
 }

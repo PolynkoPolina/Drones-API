@@ -3,5 +3,6 @@ export interface UserPending {
 	email: string;
 	passwordHash: string;
 	verificationJti: string;
+	name: string;
 	expiresAt: Date;
 }

@@ -6,6 +6,7 @@ import type { EmailVerifyService } from "../email-verify/emailVerify.types.js";
 export interface AuthInput {
 	email: string;
 	password: string;
+	name?: string;
 }
 
 export interface PasswordHasher {
@@ -22,28 +23,33 @@ export interface TokenService {
 }
 
 export interface AuthServiceDeps {
-		users: UserRepository;
-		sessions: RefreshSessionRepository;
-		passwords: PasswordHasher;
-		tokens: TokenService;
-		refreshTime: number;
-		emailVerify: EmailVerifyService;
-	}
+	users: UserRepository;
+	sessions: RefreshSessionRepository;
+	passwords: PasswordHasher;
+	tokens: TokenService;
+	refreshTime: number;
+	emailVerify: EmailVerifyService;
+}
 
 export interface AuthTokens {
 	accessToken: string;
 	refreshToken: string;
 }
 
-interface AuthLogin{
-	user: PublicUser
-	tokens: AuthTokens
+interface AuthLogin {
+	user: PublicUser;
+	tokens: AuthTokens;
 }
 
 export interface AuthService {
-		register(input: AuthInput): Promise<void>;
-		login(input: AuthInput): Promise<AuthLogin>;
-		refresh(refreshToken: string): Promise<AuthTokens>;
-		me(userId: number): Promise<PublicUser>;
-		logout(refreshToken?: string): Promise<void>;
-	}
+	register(
+		input: AuthInput,
+	): Promise<{ 
+		accessToken: string; 
+		refreshToken: string
+	 }>;
+	login(input: AuthInput): Promise<AuthLogin>;
+	refresh(refreshToken: string): Promise<AuthTokens>;
+	me(userId: number): Promise<PublicUser>;
+	logout(refreshToken?: string): Promise<void>;
+}

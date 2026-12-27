@@ -4,6 +4,7 @@ export interface SendEmailDeps {
 	pending: {
 		email: string;
 		passwordHash: string;
+		name: string
 	};
 	mail: {
 		to: string;

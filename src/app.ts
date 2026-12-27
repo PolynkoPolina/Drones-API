@@ -19,6 +19,6 @@ app.use(ROUTES.AUTH, createAuthModule(db, CONFIG));
 
 app.use(errorHandler);
 
-app.listen(CONFIG.port, () => {
-	console.log(`API listening on ${CONFIG.port}`);
+app.listen(CONFIG.port, CONFIG.host, () => {
+	console.log(`API listening on ${CONFIG.port}, host: ${CONFIG.host}`);
 });

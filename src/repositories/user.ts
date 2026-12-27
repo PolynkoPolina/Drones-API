@@ -15,6 +15,7 @@ export function createUserRepository(
 				const user = await db.orm.public.User.create({
 					email: data.email,
 					passwordHash: data.passwordHash,
+					name: data.name,
 				});
 				const { passwordHash, ...publicUser } = user;
 				return publicUser;
@@ -31,6 +32,17 @@ export function createUserRepository(
 		},
 		async getById(id) {
 			return db.orm.public.User.where({ id: id }).first();
+		},
+		async createFromPending(data) {
+			return db.transaction(async (tx) => {
+				const user = await this.create({
+					email: data.email,
+					passwordHash: data.passwordHash,
+					name: data.name,
+				});
+				await tx.orm.public.PendingRegistration.where({id: data.pendingId}).delete();
+				return user;
+			});
 		},
 	};
 }

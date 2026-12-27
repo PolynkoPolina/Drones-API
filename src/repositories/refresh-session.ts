@@ -7,7 +7,9 @@ export function createRefreshSessionRepository(
 ): RefreshSessionRepository {
 	return {
 		async create(data) {
-			await db.orm.public.RefreshSession.create(data);
+			await db.orm.public.RefreshSession.where({
+				userId: data.userId,
+			}).upsert({create: data, update: data});
 		},
 
 		async getByHash(hash) {

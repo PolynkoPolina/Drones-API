@@ -1,0 +1,6 @@
+model ProductInCart {
+  id        Int     @id @default(autoincrement()) @unique
+  productId Int     @unique
+  product   Product @relation(fields: [productId], references: [id])
+  count     Int
+}

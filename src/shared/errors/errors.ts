@@ -38,7 +38,7 @@ export class UnauthorizedError extends AppError {
 }
 
 export class InvalidToken extends AppError {
-	constructor(errorType: string ) {
+	constructor(errorType: string) {
 		super(`Invalid ${errorType} token`, 401);
 	}
 }
@@ -55,5 +55,11 @@ export class ValidationError extends AppError {
 	constructor(message: string, status: number, errors: ValidationIssue[]) {
 		super(message, status);
 		this.errors = errors;
+	}
+}
+
+export class WrongPasswordError extends AppError {
+	constructor() {
+		super(`Wrong passord.`, 422);
 	}
 }

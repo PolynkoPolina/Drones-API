@@ -1,0 +1,14 @@
+// use prisma-8
+
+model Product {
+  id            Int                 @id @default(autoincrement()) @unique
+  description   String
+  title         String
+  price         Int
+  discount      Int?
+  image         String?
+  updatedAt     TimestamptzJsDate()
+  createdAt     TimestamptzJsDate() @default(now())
+  productInCart ProductInCart?
+}
+
